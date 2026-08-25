@@ -16,7 +16,7 @@ st.set_page_config(
 )
 
 BASE_DIR = Path(__file__).resolve().parent
-DB_PATH = BASE_DIR / "adaptive_learning.db"
+DB_PATH = BASE_DIR / "adaptive_learningv2.db"
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.6-flash")
@@ -1046,23 +1046,220 @@ st.markdown(
     """
     <style>
     .hero {
-        padding: 3rem 2rem;
-        border-radius: 24px;
+        padding: 4.5rem 2rem;
+        border-radius: 28px;
         background: linear-gradient(135deg, #111827, #374151);
         color: white;
         text-align: center;
         margin-bottom: 1.5rem;
+        box-shadow: 0 18px 50px rgba(17,24,39,.18);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero:before,
+    .hero:after {
+        content: "";
+        position: absolute;
+        border-radius: 999px;
+        background: rgba(255,255,255,.08);
+    }
+
+    .hero:before {
+        width: 260px;
+        height: 260px;
+        right: -80px;
+        top: -100px;
+    }
+
+    .hero:after {
+        width: 180px;
+        height: 180px;
+        left: -60px;
+        bottom: -80px;
     }
 
     .hero h1 {
-        font-size: 2.4rem;
-        margin-bottom: .7rem;
+        font-size: clamp(2.2rem, 5vw, 4rem);
+        margin-bottom: .9rem;
+        line-height: 1.05;
+        position: relative;
+        z-index: 1;
     }
 
     .hero p {
-        font-size: 1.05rem;
-        opacity: .92;
-        line-height: 1.6;
+        font-size: 1.08rem;
+        opacity: .95;
+        line-height: 1.7;
+        max-width: 760px;
+        margin: 0 auto;
+        position: relative;
+        z-index: 1;
+    }
+
+    .lp-nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        padding: .85rem 1rem;
+        margin-bottom: 1rem;
+        border: 1px solid rgba(128,128,128,.22);
+        border-radius: 16px;
+        backdrop-filter: blur(10px);
+    }
+
+    .lp-brand {
+        font-weight: 800;
+        font-size: 1rem;
+        white-space: nowrap;
+    }
+
+    .lp-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: .55rem;
+    }
+
+    .lp-links a {
+        text-decoration: none;
+        padding: .5rem .8rem;
+        border-radius: 10px;
+        color: inherit;
+        font-size: .92rem;
+    }
+
+    .lp-links a:hover {
+        background: rgba(128,128,128,.12);
+    }
+
+    .lp-section {
+        padding: 1.7rem 0 .4rem;
+        scroll-margin-top: 18px;
+    }
+
+    .lp-section h2 {
+        margin-bottom: .4rem;
+    }
+
+    .lp-muted {
+        opacity: .78;
+        line-height: 1.7;
+    }
+
+    .lp-card-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+        margin-top: 1rem;
+    }
+
+    .lp-card {
+        padding: 1.25rem;
+        border: 1px solid rgba(128,128,128,.22);
+        border-radius: 18px;
+        min-height: 165px;
+        background: rgba(128,128,128,.04);
+    }
+
+    .lp-card h3 {
+        margin-top: 0;
+        margin-bottom: .5rem;
+    }
+
+    .lp-step-grid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: .75rem;
+        margin-top: 1rem;
+    }
+
+    .lp-step {
+        padding: 1rem .8rem;
+        border: 1px solid rgba(128,128,128,.2);
+        border-radius: 16px;
+        text-align: center;
+        background: rgba(128,128,128,.04);
+    }
+
+    .lp-step .num {
+        display: inline-flex;
+        width: 30px;
+        height: 30px;
+        border-radius: 999px;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid rgba(128,128,128,.28);
+        margin-bottom: .45rem;
+        font-weight: 700;
+    }
+
+    .lp-stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+        margin: 1rem 0 1.2rem;
+    }
+
+    .lp-stat {
+        padding: 1.15rem;
+        border-radius: 16px;
+        border: 1px solid rgba(128,128,128,.2);
+        text-align: center;
+    }
+
+    .lp-stat .value {
+        display: block;
+        font-size: 1.8rem;
+        font-weight: 800;
+    }
+
+    .lp-cta {
+        padding: 2rem;
+        border-radius: 22px;
+        border: 1px solid rgba(128,128,128,.22);
+        background: linear-gradient(135deg, rgba(17,24,39,.06), rgba(55,65,81,.05));
+        margin: 1.5rem 0;
+    }
+
+    .lp-footer {
+        padding: 1.2rem 0 .6rem;
+        margin-top: 1.2rem;
+        border-top: 1px solid rgba(128,128,128,.2);
+        text-align: center;
+        opacity: .72;
+        font-size: .9rem;
+    }
+
+    @media (max-width: 900px) {
+        .lp-card-grid,
+        .lp-stats {
+            grid-template-columns: 1fr;
+        }
+
+        .lp-step-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .lp-nav {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .lp-links {
+            justify-content: flex-start;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .hero {
+            padding: 3.2rem 1.2rem;
+        }
+
+        .lp-step-grid {
+            grid-template-columns: 1fr;
+        }
     }
 
     .card {
@@ -1137,70 +1334,134 @@ def student_sidebar():
 # LANDING
 # =========================================================
 
+def render_landing_html(html):
+    """Render landing-page HTML without Streamlit interpreting indented tags as code."""
+    import textwrap
+    cleaned = textwrap.dedent(html)
+    cleaned = "\n".join(line.strip() for line in cleaned.splitlines())
+    st.markdown(cleaned, unsafe_allow_html=True)
+
+
 if st.session_state.page == "landing":
 
-    st.markdown(
-        """
-        <div class="hero">
-            <h1>💻 Adaptive Learning<br>Pemrograman Dasar</h1>
-            <p>
-                Sistem pembelajaran berbasis kompetensi yang
-                menyesuaikan pembelajaran dengan kebutuhan siswa.
-            </p>
+    render_landing_html("""
+    <nav class="lp-nav">
+      <div class="lp-brand">💻 NACIE • Adaptive Learning</div>
+      <div class="lp-links">
+        <a href="#tentang">Tentang</a>
+        <a href="#fitur">Fitur</a>
+        <a href="#cara-kerja">Cara Kerja</a>
+        <a href="#penelitian">Penelitian</a>
+        <a href="#login">Login</a>
+      </div>
+    </nav>
+
+    <div class="hero">
+      <h1>Adaptive Learning<br>Pemrograman Dasar</h1>
+      <p>Sistem pembelajaran berbasis kompetensi yang memetakan kemampuan awal mahasiswa, menyediakan materi adaptif, dan memberikan dukungan Generative AI dalam satu alur belajar.</p>
+    </div>
+    """)
+
+    hero_left, hero_right = st.columns([1.5, 1], gap="large")
+
+    with hero_left:
+        render_landing_html("""
+        <div class="lp-section" id="tentang">
+          <h2>Belajar sesuai kebutuhanmu.</h2>
+          <p class="lp-muted">Mulai dari asesmen awal, lihat profil kompetensimu, lalu lanjutkan ke materi yang memang perlu diperkuat.</p>
         </div>
-        """,
-        unsafe_allow_html=True,
-    )
+        """)
 
-    st.subheader("Selamat Datang 👋")
-    st.write(
-        "Pilih peran untuk masuk. Hak akses Guru dan Siswa dipisahkan "
-        "agar pengelolaan soal tidak dapat dilakukan oleh siswa."
-    )
+        cta1, cta2 = st.columns(2)
+        with cta1:
+            if st.button("🚀 Mulai sebagai Siswa", use_container_width=True, key="landing_start_student"):
+                st.session_state.role = "siswa"
+                go_to("login")
 
-    col1, col2 = st.columns(2)
+        with cta2:
+            if st.button("👨‍🏫 Masuk sebagai Guru", use_container_width=True, key="landing_login_teacher"):
+                st.session_state.role = "guru"
+                go_to("login")
 
-    with col1:
-        st.markdown(
-            """
-            <div class="card">
-                <h3>👨‍🏫 Guru / Pembimbing</h3>
-                <p>
-                    Mengelola soal, kompetensi, akun siswa,
-                    dan hasil pembelajaran.
-                </p>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
+    with hero_right:
+        render_landing_html("""
+        <div class="lp-stats">
+          <div class="lp-stat"><span class="value">5</span>Kompetensi</div>
+          <div class="lp-stat"><span class="value">10</span>Soal Pre-test</div>
+          <div class="lp-stat"><span class="value">AI</span>Gemini Assistant</div>
+        </div>
+        """)
 
-        if st.button(
-            "Masuk sebagai Guru",
-            use_container_width=True,
-        ):
+    render_landing_html("""
+    <div class="lp-section" id="fitur">
+      <h2>Fitur Utama</h2>
+      <p class="lp-muted">Semua komponen inti pembelajaran dirancang dalam satu sistem.</p>
+      <div class="lp-card-grid">
+        <div class="lp-card">
+          <h3>📝 Pre-test Adaptif</h3>
+          <p>Mengukur kemampuan awal mahasiswa melalui 10 soal yang mewakili lima kompetensi pemrograman dasar.</p>
+        </div>
+        <div class="lp-card">
+          <h3>📊 Profil Kompetensi</h3>
+          <p>Menampilkan status Dikuasai, Perlu Penguatan, dan Belum Dikuasai berdasarkan hasil asesmen.</p>
+        </div>
+        <div class="lp-card">
+          <h3>📚 Materi Adaptif</h3>
+          <p>Menyediakan penjelasan, contoh kode Python, dan latihan berdasarkan kompetensi yang perlu diperkuat.</p>
+        </div>
+        <div class="lp-card">
+          <h3>🤖 Generative AI</h3>
+          <p>Gemini membantu mahasiswa memahami konsep dan memperoleh petunjuk belajar tambahan secara interaktif.</p>
+        </div>
+        <div class="lp-card">
+          <h3>👨‍🏫 Dashboard Guru</h3>
+          <p>Guru dapat mengelola bank soal, kompetensi, akun siswa, serta hasil pembelajaran.</p>
+        </div>
+        <div class="lp-card">
+          <h3>💾 Penyimpanan Data</h3>
+          <p>Data pembelajaran dikelola menggunakan database SQLite yang terintegrasi dengan aplikasi.</p>
+        </div>
+      </div>
+    </div>
+    """)
+
+    render_landing_html("""
+    <div class="lp-section" id="cara-kerja">
+      <h2>Cara Kerja Sistem</h2>
+      <p class="lp-muted">Alur pembelajaran dirancang sederhana agar mahasiswa langsung memahami langkah yang harus dilakukan.</p>
+      <div class="lp-step-grid">
+        <div class="lp-step"><div class="num">1</div><strong>Login</strong><p>Masuk sebagai siswa atau guru.</p></div>
+        <div class="lp-step"><div class="num">2</div><strong>Pre-test</strong><p>Ukur kompetensi awal.</p></div>
+        <div class="lp-step"><div class="num">3</div><strong>Profil</strong><p>Lihat kompetensi yang perlu diperkuat.</p></div>
+        <div class="lp-step"><div class="num">4</div><strong>Materi</strong><p>Pelajari materi sesuai kebutuhan.</p></div>
+        <div class="lp-step"><div class="num">5</div><strong>AI Assistant</strong><p>Dapatkan bantuan belajar tambahan.</p></div>
+      </div>
+    </div>
+    """)
+
+    render_landing_html("""
+    <div class="lp-cta" id="penelitian">
+      <h2>Berbasis Penelitian</h2>
+      <p class="lp-muted">Sistem ini dikembangkan sebagai platform Adaptive Learning Pemrograman Dasar berbasis profiling kompetensi dan Generative AI. Proses pembelajaran dimulai dari asesmen pengetahuan awal, dilanjutkan dengan rekomendasi materi sesuai kompetensi yang membutuhkan penguatan.</p>
+    </div>
+    <div id="login"></div>
+    """)
+
+    login_col1, login_col2 = st.columns(2)
+
+    with login_col1:
+        if st.button("🎓 Login Siswa / Mahasiswa", use_container_width=True, key="landing_student_login_bottom"):
+            st.session_state.role = "siswa"
+            go_to("login")
+
+    with login_col2:
+        if st.button("👨‍🏫 Login Guru / Pembimbing", use_container_width=True, key="landing_teacher_login_bottom"):
             st.session_state.role = "guru"
             go_to("login")
 
-    with col2:
-        st.markdown(
-            """
-            <div class="card">
-                <h3>🎓 Siswa / Mahasiswa</h3>
-                <p>
-                    Mengerjakan pre-test, melihat profil kompetensi,
-                    belajar adaptif, dan menggunakan AI.
-                </p>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-
-        if st.button(
-            "Masuk sebagai Siswa",
-            use_container_width=True,
-        ):
-            st.session_state.role = "siswa"
-            go_to("login")
+    render_landing_html("""
+    <div class="lp-footer">Prototype NACIE 2026 • Adaptive Learning Pemrograman Dasar<br>Dibangun dengan Streamlit • SQLite • Gemini Generative AI</div>
+    """)
 
 
 # =========================================================
